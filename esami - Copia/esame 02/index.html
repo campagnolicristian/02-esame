@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristian Campagnoli - Portfolio</title>
+    <meta name="description" content="Portfolio professionale di Cristian Campagnoli - Designer UI/UX & Frontend Developer">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            color: #1e293b;
+            background-color: #ffffff;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Playfair Display", serif;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 2rem; }
+        @media (min-width: 768px) { h1 { font-size: 3rem; } }
+
+        h2 { font-size: 1.75rem; }
+        @media (min-width: 768px) { h2 { font-size: 2.5rem; } }
+
+        h3 { font-size: 1.5rem; }
+        @media (min-width: 768px) { h3 { font-size: 2rem; } }
+
+        h4 { font-size: 1.25rem; }
+        @media (min-width: 768px) { h4 { font-size: 1.5rem; } }
+
+        p {
+            margin-bottom: 1rem;
+            color: #64748b;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+        a:hover { color: #2563eb; }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        @media (min-width: 768px) {
+            .container { padding: 0 2rem; }
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+        @media (min-width: 768px) {
+            .section { padding: 6rem 0; }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: #64748b;
+            font-size: 1.125rem;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: #1e293b;
+        }
+        .nav-logo .logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: none;
+            list-style: none;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .nav-menu { display: flex; }
+        }
+        .nav-menu.active {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        @media (min-width: 768px) {
+            .nav-menu.active {
+                flex-direction: row;
+                position: static;
+                padding: 0;
+                box-shadow: none;
+            }
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #1e293b;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #2563eb;
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        @media (min-width: 768px) {
+            .hamburger { display: none; }
+        }
+        .hamburger .bar {
+            width: 25px;
+            height: 3px;
+            background-color: #1e293b;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active .bar:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        .hamburger.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active .bar:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 90px;
+            overflow: hidden;
+        }
+        .hero .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            opacity: 0.05;
+        }
+        .hero .container {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+        @media (min-width: 1024px) {
+            .hero .container {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+        .hero .hero-content {
+            flex: 1;
+        }
+        .hero .hero-title {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.5rem;
+        }
+        .hero .hero-greeting {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: #64748b;
+            font-family: "Inter", sans-serif;
+        }
+        @media (min-width: 768px) {
+            .hero .hero-greeting { font-size: 1.5rem; }
+        }
+        .hero .hero-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        @media (min-width: 768px) {
+            .hero .hero-name { font-size: 4rem; }
+        }
+        .hero .hero-subtitle {
+            font-size: 1.25rem;
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        @media (min-width: 768px) {
+            .hero .hero-subtitle { font-size: 1.5rem; }
+        }
+        .hero .hero-description {
+            font-size: 1.125rem;
+            color: #64748b;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+        .hero .hero-cta {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        @media (min-width: 640px) {
+            .hero .hero-cta { flex-direction: row; }
+        }
+        .hero .hero-image {
+            flex: 1;
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .hero .hero-image { display: block; }
+        }
+        .hero .hero-img-container {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .hero .hero-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .hero .hero-img-container .hero-img-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), transparent);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+        .btn-primary:hover {
+            background-color: #1e40af;
+            border-color: #1e40af;
+            color: #ffffff;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: #2563eb;
+            border-color: #2563eb;
+        }
+        .btn-outline:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* About */
+        .about {
+            background-color: #f8fafc;
+        }
+        .about .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+        @media (min-width: 1024px) {
+            .about .about-content {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+        .about .about-text {
+            flex: 1;
+        }
+        .about .about-description {
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+        }
+        .about .about-image {
+            flex: 1;
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .about .about-image { display: block; }
+        }
+        .about .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        @media (min-width: 640px) {
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .skill-item {
+            background-color: #ffffff;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .skill-item:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+        .skill-item svg {
+            margin-bottom: 1rem;
+        }
+        .skill-item h3 {
+            font-size: 1.25rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        .skill-item p {
+            color: #64748b;
+            margin-bottom: 0;
+        }
+
+        /* Services */
+        .services .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .services .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .service-card {
+            background-color: #ffffff;
+            padding: 3rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            border-color: #2563eb;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+        .service-card .service-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(37, 99, 235, 0.1);
+            border-radius: 0.75rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .service-card .service-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+        .service-card .service-title {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        .service-card .service-description {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+        .service-card .service-features {
+            list-style: none;
+        }
+        .service-card .service-features li {
+            padding: 0.5rem 0;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .service-card .service-features li:before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* Projects */
+        .projects {
+            background-color: #f8fafc;
+        }
+        .projects .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .projects .projects-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 1024px) {
+            .projects .projects-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .project-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .project-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        .project-card .project-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        .project-card .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .project-card .project-image:hover img {
+            transform: scale(1.05);
+        }
+        .project-card .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(30, 41, 59, 0.8));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .project-card .project-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .project-card .btn-icon {
+            width: 44px;
+            height: 44px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #2563eb;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .project-card .btn-icon:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+        .project-card .project-content {
+            padding: 2rem;
+        }
+        .project-card .project-category {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: rgba(37, 99, 235, 0.1);
+            color: #2563eb;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        .project-card .project-title {
+            font-size: 1.25rem;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        .project-card .project-description {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+            font-size: 0.9375rem;
+        }
+        .project-card .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .project-card .tech-tag {
+            padding: 0.5rem 1rem;
+            background-color: #f8fafc;
+            color: #64748b;
+            font-size: 0.8125rem;
+            border-radius: 0.375rem;
+        }
+
+        /* Project Detail */
+        .project-detail {
+            padding-top: 90px;
+        }
+        .project-detail .back-button {
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2563eb;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .project-detail .back-button:hover {
+            gap: 1rem;
+        }
+        .project-detail .project-hero {
+            margin-bottom: 3rem;
+        }
+        .project-detail .project-hero img {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .project-detail .project-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        @media (min-width: 1024px) {
+            .project-detail .project-info { grid-template-columns: 2fr 1fr; }
+        }
+        .project-detail .project-main h2 {
+            margin-bottom: 1.5rem;
+        }
+        .project-detail .project-main p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+        }
+        .project-detail .project-sidebar .info-block {
+            background-color: #f8fafc;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .project-detail .project-sidebar .info-block h3 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+        .project-detail .project-sidebar .info-block p {
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+        .project-detail .project-sidebar .info-block .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .project-detail .project-sidebar .info-block .tech-list .tech-tag {
+            padding: 0.5rem 1rem;
+            background-color: #ffffff;
+            color: #2563eb;
+            font-size: 0.875rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+        }
+
+        /* Contact */
+        .contact .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        @media (min-width: 1024px) {
+            .contact .contact-content { grid-template-columns: 1fr 1fr; }
+        }
+        .contact .contact-info .contact-info-title {
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .contact .contact-info .contact-info-text {
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+        }
+        .contact .contact-details {
+            margin-bottom: 3rem;
+        }
+        .contact .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .contact .contact-item svg {
+            flex-shrink: 0;
+        }
+        .contact .contact-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .contact .contact-item p {
+            color: #64748b;
+            margin-bottom: 0;
+        }
+        .contact .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .contact .social-link {
+            width: 44px;
+            height: 44px;
+            background-color: #f8fafc;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #1e293b;
+            transition: all 0.3s ease;
+        }
+        .contact .social-link:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .contact-form {
+            background-color: #f8fafc;
+            padding: 3rem;
+            border-radius: 1rem;
+        }
+        .contact-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .contact-form .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+        .contact-form .form-group input,
+        .contact-form .form-group select,
+        .contact-form .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-family: "Inter", sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background-color: #ffffff;
+        }
+        .contact-form .form-group input:focus,
+        .contact-form .form-group select:focus,
+        .contact-form .form-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        .contact-form .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .contact-form .checkbox-group .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+        .contact-form .checkbox-group .checkbox-label input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+        .contact-form .checkbox-group .checkbox-label .privacy-link {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+        .contact-form .form-success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .contact-form .form-error {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 3rem 0;
+        }
+        .footer .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .footer .footer-content {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+        .footer .footer-text p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0;
+        }
+        .footer .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .footer .footer-link {
+            color: rgba(255, 255, 255, 0.8);
+            transition: color 0.3s ease;
+        }
+        .footer .footer-link:hover {
+            color: #ffffff;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 50vh;
+        }
+        .loading .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2563eb;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigazione principale -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container container">
+            <!-- Logo -->
+            <div class="nav-logo">
+                <img src="/images/Logo.jpg" alt="Logo Cristian Campagnoli" class="logo-img">
+                <span class="logo-text">Portfolio</span>
+            </div>
+            
+            <!-- Menu di navigazione -->
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link" data-page="home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#chi-sono" class="nav-link" data-page="chi-sono">Chi Sono</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#servizi" class="nav-link" data-page="servizi">Servizi</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#portfolio" class="nav-link" data-page="portfolio">Portfolio</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#contatti" class="nav-link" data-page="contatti">Contatti</a>
+                </li>
+            </ul>
+            
+            <!-- Hamburger menu per mobile -->
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenitore principale per Single Page Application -->
+    <main id="app-content">
+        <!-- Il contenuto viene caricato dinamicamente tramite JavaScript -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2025 Cristian Campagnoli. Tutti i diritti riservati.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#privacy" class="footer-link">Privacy Policy</a>
+                    <a href="#terms" class="footer-link">Termini di Servizio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dati JSON incorporati
+        const siteData = {"siteInfo":{"title":"Cristian Campagnoli - Portfolio","author":"Cristian Campagnoli","description":"Portfolio professionale di Cristian Campagnoli - Designer UI/UX & Frontend Developer","email":"cristiancampagnoli@gmail.com","phone":"+39 3890610104","location":"Motta Visconti, Italia"},"home":{"greeting":"Ciao, sono","name":"Cristian Campagnoli","role":"Designer UI/UX & Frontend Developer","description":"Creo esperienze digitali eleganti e funzionali che combinano design innovativo e tecnologie moderne per raccontare storie uniche attraverso il web.","ctaPrimary":"Scopri i Miei Progetti","ctaSecondary":"Contattami"},"about":{"title":"Chi Sono","subtitle":"Passione per il design e la tecnologia","description":"Sono un designer e developer appassionato con oltre 5 anni di esperienza nel creare soluzioni digitali innovative. La mia filosofia è quella di unire estetica e funzionalità per creare prodotti che non solo sono belli da vedere, ma anche intuitivi da utilizzare.","skills":[{"title":"UI/UX Design","description":"Figma, Adobe XD, Sketch","icon":"design"},{"title":"Frontend Dev","description":"React, Vue.js, TypeScript","icon":"code"},{"title":"Mobile First","description":"Design responsivo e accessibile","icon":"mobile"},{"title":"Performance","description":"Ottimizzazione e velocità","icon":"performance"}]},"services":{"title":"Servizi Offerti","subtitle":"Soluzioni digitali su misura per il tuo business","list":[{"id":"web-design","title":"Web Design","description":"Progettazione di interfacce moderne e intuitive che mettono l'utente al centro dell'esperienza digitale.","features":["Design UI/UX professionale","Prototipazione interattiva","Design system e style guide","Responsive design"],"icon":"palette"},{"id":"frontend-dev","title":"Sviluppo Frontend","description":"Sviluppo di applicazioni web performanti utilizzando le tecnologie più moderne e le best practices del settore.","features":["React, Vue.js, Next.js","HTML5, CSS3, JavaScript","Ottimizzazione performance","SEO e accessibilità"],"icon":"code"},{"id":"ecommerce","title":"E-commerce","description":"Creazione di piattaforme e-commerce complete con sistemi di pagamento integrati e gestione ordini.","features":["Integrazione pagamenti","Gestione catalogo prodotti","Dashboard amministrativa","Analytics e reporting"],"icon":"shopping"},{"id":"branding","title":"Branding & Identity","description":"Sviluppo di identità visive coerenti che comunicano i valori del tuo brand in modo efficace.","features":["Logo design","Brand identity","Materiali marketing","Social media graphics"],"icon":"brand"}]},"projects":[{"id":"luxury-fashion-store","title":"Luxury Fashion Store","category":"E-commerce","shortDescription":"Piattaforma e-commerce moderna per brand di moda di lusso con design minimalista e UX ottimizzata per conversioni.","fullDescription":"Progetto completo di e-commerce per un brand di moda di lusso. Il sito presenta un design minimalista ed elegante che mette in risalto i prodotti. Implementato sistema di filtraggio avanzato, wishlist, carrello persistente e integrazione con Stripe per i pagamenti. L'esperienza utente è stata ottimizzata per massimizzare le conversioni con un processo di checkout semplificato.","technologies":["React","Node.js","Stripe","MongoDB","Tailwind CSS"],"image":"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=600&fit=crop","year":"2024","client":"Fashion Brand","link":"#"},{"id":"analytics-dashboard","title":"Analytics Dashboard","category":"Dashboard","shortDescription":"Dashboard interattiva per la visualizzazione di dati complessi con grafici dinamici e sistema di filtraggio avanzato.","fullDescription":"Dashboard completa per l'analisi di dati aziendali in tempo reale. Implementati grafici interattivi con D3.js, sistema di filtraggio multi-parametro, export dati in vari formati e notifiche real-time. L'interfaccia è stata progettata per permettere una rapida comprensione dei KPI principali con drill-down per analisi dettagliate.","technologies":["Vue.js","D3.js","Firebase","Chart.js","Vuex"],"image":"https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop","year":"2024","client":"Tech Company","link":"#"},{"id":"fitness-tracker","title":"Fitness Tracker","category":"Mobile App","shortDescription":"App mobile per il tracking delle attività fitness con gamification e sistema di obiettivi personalizzati.","fullDescription":"Applicazione mobile cross-platform per il monitoraggio delle attività fisiche. Include tracking GPS per corsa e ciclismo, integrazione con dispositivi wearable, sistema di gamification con badge e classifiche, piani di allenamento personalizzati e community per condividere progressi. L'app sincronizza i dati su cloud per accesso multi-dispositivo.","technologies":["React Native","Redux","API REST","Firebase","Google Maps API"],"image":"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800&h=600&fit=crop","year":"2023","client":"Fitness Startup","link":"#"},{"id":"learning-management-system","title":"Learning Management System","category":"Web Platform","shortDescription":"Piattaforma educativa completa con sistema di corsi online, quiz interattivi e tracking del progresso studenti.","fullDescription":"Piattaforma LMS completa per l'erogazione di corsi online. Include sistema di gestione contenuti per docenti, video player con marcatori temporali, quiz interattivi con correzione automatica, forum di discussione, sistema di certificazioni e dashboard analytics per monitorare i progressi degli studenti. Implementato anche sistema di videoconferenza per lezioni live.","technologies":["Next.js","PostgreSQL","WebRTC","AWS S3","Prisma"],"image":"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop","year":"2023","client":"Educational Institution","link":"#"},{"id":"restaurant-booking","title":"Restaurant Booking Platform","category":"Web App","shortDescription":"Sistema di prenotazione online per ristoranti con gestione tavoli e menu digitale.","fullDescription":"Piattaforma completa per la gestione delle prenotazioni di ristoranti. Include sistema di prenotazione online con selezione tavoli, menu digitale interattivo, gestione ordini in tempo reale, integrazione con sistemi POS, dashboard per ristoratori con analytics e notifiche automatiche per conferme e promemoria.","technologies":["React","Express.js","Socket.io","MySQL","Stripe"],"image":"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&h=600&fit=crop","year":"2023","client":"Restaurant Chain","link":"#"},{"id":"portfolio-cms","title":"Portfolio CMS","category":"Web Platform","shortDescription":"CMS personalizzato per creativi con gestione portfolio e blog integrato.","fullDescription":"Sistema di gestione contenuti specializzato per creativi e professionisti. Include editor drag-and-drop per la creazione di portfolio, gestione gallerie immagini con ottimizzazione automatica, blog integrato con editor rich-text, sistema di template personalizzabili e SEO tools integrati. Completamente responsive e ottimizzato per performance.","technologies":["Vue.js","Nuxt.js","Strapi","GraphQL","Cloudinary"],"image":"https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=600&fit=crop","year":"2022","client":"Creative Agency","link":"#"}],"contact":{"title":"Parliamone","subtitle":"Hai un progetto in mente? Contattami!","infoTitle":"Iniziamo a collaborare","infoText":"Sono sempre aperto a nuove opportunità e progetti interessanti. Se hai un'idea che vuoi realizzare o semplicemente vuoi fare due chiacchiere, non esitare a contattarmi.","socialLinks":[{"platform":"LinkedIn","url":"https://linkedin.com","icon":"linkedin"},{"platform":"GitHub","url":"https://github.com","icon":"github"},{"platform":"Dribbble","url":"https://dribbble.com","icon":"dribbble"},{"platform":"Twitter","url":"https://twitter.com","icon":"twitter"}]}};
+
+        // Variabili globali
+        let currentPage = 'home';
+        let currentProjectId = null;
+
+        // Inizializzazione
+        document.addEventListener('DOMContentLoaded', () => {
+            initNavigation();
+            handleRouting();
+            window.addEventListener('hashchange', handleRouting);
+            handleNavbarScroll();
+        });
+
+        // Navigazione
+        function initNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    navigateTo(page);
+                });
+            });
+            
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+            
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+                
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        hamburger.classList.remove('active');
+                        navMenu.classList.remove('active');
+                    });
+                });
+            }
+        }
+
+        function navigateTo(page) {
+            window.location.hash = page;
+        }
+
+        function handleRouting() {
+            const hash = window.location.hash.slice(1) || 'home';
+            const [page, id] = hash.split('/');
+            
+            currentPage = page;
+            currentProjectId = id || null;
+            
+            updateActiveNavLink(page);
+            renderPage(page, id);
+            window.scrollTo(0, 0);
+        }
+
+        function updateActiveNavLink(page) {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('data-page');
+                if (linkPage === page) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Rendering pagine
+        function renderPage(page, id = null) {
+            const appContent = document.getElementById('app-content');
+            if (!appContent) return;
+            
+            appContent.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+            
+            setTimeout(() => {
+                switch (page) {
+                    case 'home':
+                        renderHomePage();
+                        break;
+                    case 'chi-sono':
+                        renderAboutPage();
+                        break;
+                    case 'servizi':
+                        renderServicesPage();
+                        break;
+                    case 'portfolio':
+                        if (id) {
+                            renderProjectDetailPage(id);
+                        } else {
+                            renderPortfolioPage();
+                        }
+                        break;
+                    case 'contatti':
+                        renderContactPage();
+                        break;
+                    default:
+                        renderHomePage();
+                }
+                appContent.classList.add('fade-in');
+            }, 300);
+        }
+
+        function renderHomePage() {
+            const { home } = siteData;
+            const appContent = document.getElementById('app-content');
+            
+            appContent.innerHTML = `
+                <section class="hero section">
+                    <div class="container">
+                        <div class="hero-content">
+                            <h1 class="hero-title">
+                                <span class="hero-greeting">${home.greeting}</span>
+                                <span class="hero-name">${home.name}</span>
+                            </h1>
+                            <p class="hero-subtitle">${home.role}</p>
+                            <p class="hero-description">${home.description}</p>
+                            <div class="hero-cta">
+                                <a href="#portfolio" class="btn btn-primary" data-page="portfolio">${home.ctaPrimary}</a>
+                                <a href="#contatti" class="btn btn-outline" data-page="contatti">${home.ctaSecondary}</a>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <div class="hero-img-container">
+                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop" alt="Workspace professionale">
+                                <div class="hero-img-overlay"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+            initPageLinks();
+        }
+
+        function renderAboutPage() {
+            const { about } = siteData;
+            const appContent = document.getElementById('app-content');
+            
+            const skillsHTML = about.skills.map(skill => `
+                <div class="skill-item">
+                    ${getSkillIcon(skill.icon)}
+                    <h3>${skill.title}</h3>
+                    <p>${skill.description}</p>
+                </div>
+            `).join('');
+            
+            appContent.innerHTML = `
+                <section class="about section">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 class="section-title">${about.title}</h2>
+                            <p class="section-subtitle">${about.subtitle}</p>
+                        </div>
+                        <div class="about-content">
+                            <div class="about-text">
+                                <p class="about-description">${about.description}</p>
+                                <div class="skills-grid">
+                                    ${skillsHTML}
+                                </div>
+                            </div>
+                            <div class="about-image">
+                                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Workspace creativo">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderServicesPage() {
+            const { services } = siteData;
+            const appContent = document.getElementById('app-content');
+            
+            const servicesHTML = services.list.map(service => `
+                <div class="service-card">
+                    <div class="service-icon">
+                        ${getServiceIcon(service.icon)}
+                    </div>
+                    <h3 class="service-title">${service.title}</h3>
+                    <p class="service-description">${service.description}</p>
+                    <ul class="service-features">
+                        ${service.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+            
+            appContent.innerHTML = `
+                <section class="services section">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 class="section-title">${services.title}</h2>
+                            <p class="section-subtitle">${services.subtitle}</p>
+                        </div>
+                        <div class="services-grid">
+                            ${servicesHTML}
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderPortfolioPage() {
+            const { projects } = siteData;
+            const appContent = document.getElementById('app-content');
+            
+            const projectsHTML = projects.map(project => `
+                <div class="project-card" data-project-id="${project.id}">
+                    <div class="project-image">
+                        <img src="${project.image}" alt="${project.title}">
+                        <div class="project-overlay">
+                            <div class="project-actions">
+                                <button class="btn-icon view-project" data-project-id="${project.id}">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/>
+                                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category">${project.category}</div>
+                        <h3 class="project-title">${project.title}</h3>
+                        <p class="project-description">${project.shortDescription}</p>
+                        <div class="project-tech">
+                            ${project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            appContent.innerHTML = `
+                <section class="projects section">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 class="section-title">I Miei Progetti</h2>
+                            <p class="section-subtitle">Una selezione dei miei lavori più recenti</p>
+                        </div>
+                        <div class="projects-grid">
+                            ${projectsHTML}
+                        </div>
+                    </div>
+                </section>
+            `;
+            
+            const projectCards = document.querySelectorAll('.project-card, .view-project');
+            projectCards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    const projectId = card.getAttribute('data-project-id');
+                    if (projectId) {
+                        navigateTo(`portfolio/${projectId}`);
+                    }
+                });
+            });
+        }
+
+        function renderProjectDetailPage(projectId) {
+            const project = siteData.projects.find(p => p.id === projectId);
+            const appContent = document.getElementById('app-content');
+            
+            if (!project) {
+                appContent.innerHTML = `
+                    <section class="section">
+                        <div class="container">
+                            <h2>Progetto non trovato</h2>
+                            <a href="#portfolio" class="btn btn-primary" data-page="portfolio">Torna al Portfolio</a>
+                        </div>
+                    </section>
+                `;
+                initPageLinks();
+                return;
+            }
+            
+            appContent.innerHTML = `
+                <section class="project-detail section">
+                    <div class="container">
+                        <div class="back-button" onclick="navigateTo('portfolio')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <line x1="19" y1="12" x2="5" y2="12" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="12,19 5,12 12,5" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            Torna al Portfolio
+                        </div>
+                        <div class="project-hero">
+                            <img src="${project.image}" alt="${project.title}">
+                        </div>
+                        <div class="project-info">
+                            <div class="project-main">
+                                <div class="project-category">${project.category}</div>
+                                <h1>${project.title}</h1>
+                                <p>${project.fullDescription}</p>
+                            </div>
+                            <div class="project-sidebar">
+                                <div class="info-block">
+                                    <h3>Cliente</h3>
+                                    <p>${project.client}</p>
+                                </div>
+                                <div class="info-block">
+                                    <h3>Anno</h3>
+                                    <p>${project.year}</p>
+                                </div>
+                                <div class="info-block">
+                                    <h3>Tecnologie</h3>
+                                    <div class="tech-list">
+                                        ${project.technologies.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderContactPage() {
+            const { contact, siteInfo } = siteData;
+            const appContent = document.getElementById('app-content');
+            
+            const socialLinksHTML = contact.socialLinks.map(social => `
+                <a href="${social.url}" class="social-link" target="_blank" rel="noopener noreferrer">
+                    ${getSocialIcon(social.icon)}
+                </a>
+            `).join('');
+            
+            appContent.innerHTML = `
+                <section class="contact section">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 class="section-title">${contact.title}</h2>
+                            <p class="section-subtitle">${contact.subtitle}</p>
+                        </div>
+                        <div class="contact-content">
+                            <div class="contact-info">
+                                <h3 class="contact-info-title">${contact.infoTitle}</h3>
+                                <p class="contact-info-text">${contact.infoText}</p>
+                                <div class="contact-details">
+                                    <div class="contact-item">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#2563eb" stroke-width="2"/>
+                                            <polyline points="22,6 12,13 2,6" stroke="#2563eb" stroke-width="2"/>
+                                        </svg>
+                                        <div>
+                                            <h4>Email</h4>
+                                            <p>${siteInfo.email}</p>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="#2563eb" stroke-width="2"/>
+                                        </svg>
+                                        <div>
+                                            <h4>Telefono</h4>
+                                            <p>${siteInfo.phone}</p>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="#2563eb" stroke-width="2"/>
+                                            <circle cx="12" cy="10" r="3" stroke="#2563eb" stroke-width="2"/>
+                                        </svg>
+                                        <div>
+                                            <h4>Posizione</h4>
+                                            <p>${siteInfo.location}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="social-links">
+                                    ${socialLinksHTML}
+                                </div>
+                            </div>
+                            <form class="contact-form" id="contact-form">
+                                <div id="form-message"></div>
+                                <div class="form-group">
+                                    <label for="name">Nome *</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email *</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="company">Azienda</label>
+                                    <input type="text" id="company" name="company">
+                                </div>
+                                <div class="form-group">
+                                    <label for="budget">Budget</label>
+                                    <select id="budget" name="budget">
+                                        <option value="">Seleziona un range</option>
+                                        <option value="5k-10k">€5.000 - €10.000</option>
+                                        <option value="10k-25k">€10.000 - €25.000</option>
+                                        <option value="25k-50k">€25.000 - €50.000</option>
+                                        <option value="50k+">€50.000+</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Messaggio *</label>
+                                    <textarea id="message" name="message" rows="5" required placeholder="Raccontami del tuo progetto..."></textarea>
+                                </div>
+                                <div class="form-group checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="privacy" name="privacy" required>
+                                        Accetto la <a href="#" class="privacy-link">Privacy Policy</a> *
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-full">
+                                    <span class="btn-text">Invia Messaggio</span>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <line x1="22" y1="2" x2="11" y2="13" stroke="currentColor" stroke-width="2"/>
+                                        <polygon points="22,2 15,22 11,13 2,9 22,2" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            `;
+            initContactForm();
+        }
+
+        // Form di contatto
+        function initContactForm() {
+            const form = document.getElementById('contact-form');
+            if (!form) return;
+            
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    company: document.getElementById('company').value,
+                    budget: document.getElementById('budget').value,
+                    message: document.getElementById('message').value,
+                    privacy: document.getElementById('privacy').checked,
+                    timestamp: new Date().toISOString()
+                };
+                
+                if (!validateFormData(formData)) {
+                    showFormMessage('Compila tutti i campi obbligatori', 'error');
+                    return;
+                }
+                
+                saveContactData(formData);
+                showFormMessage('Messaggio inviato con successo! Ti risponderò al più presto.', 'success');
+                form.reset();
+            });
+        }
+
+        function validateFormData(data) {
+            return data.name && data.email && data.message && data.privacy;
+        }
+
+        function saveContactData(data) {
+            try {
+                let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+                contacts.push(data);
+                localStorage.setItem('contacts', JSON.stringify(contacts));
+                console.log('Contatto salvato:', data);
+            } catch (error) {
+                console.error('Errore nel salvataggio dei dati:', error);
+            }
+        }
+
+        function showFormMessage(message, type) {
+            const messageDiv = document.getElementById('form-message');
+            if (!messageDiv) return;
+            
+            messageDiv.className = type === 'success' ? 'form-success' : 'form-error';
+            messageDiv.textContent = message;
+            
+            setTimeout(() => {
+                messageDiv.textContent = '';
+                messageDiv.className = '';
+            }, 5000);
+        }
+
+        // Utility functions
+        function initPageLinks() {
+            const links = document.querySelectorAll('[data-page]');
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    navigateTo(page);
+                });
+            });
+        }
+
+        function getSkillIcon(iconName) {
+            const icons = {
+                design: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/></svg>`,
+                code: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="16,18 22,12 16,6" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="8,6 2,12 8,18" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                mobile: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="2" width="14" height="20" rx="2" ry="2" stroke="#2563eb" stroke-width="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+                performance: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10 13,2" stroke="#2563eb" stroke-width="2" stroke-linejoin="round"/></svg>`
+            };
+            return icons[iconName] || icons.code;
+        }
+
+        function getServiceIcon(iconName) {
+            const icons = {
+                palette: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" stroke="#2563eb" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="#2563eb" stroke-width="2"/></svg>`,
+                code: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><polyline points="16,18 22,12 16,6" stroke="#2563eb" stroke-width="2"/><polyline points="8,6 2,12 8,18" stroke="#2563eb" stroke-width="2"/></svg>`,
+                shopping: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="9" cy="21" r="1" stroke="#2563eb" stroke-width="2"/><circle cx="20" cy="21" r="1" stroke="#2563eb" stroke-width="2"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" stroke="#2563eb" stroke-width="2"/></svg>`,
+                brand: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" stroke="#2563eb" stroke-width="2"/><line x1="7" y1="7" x2="7.01" y2="7" stroke="#2563eb" stroke-width="2"/></svg>`
+            };
+            return icons[iconName] || icons.code;
+        }
+
+        function getSocialIcon(iconName) {
+            const icons = {
+                linkedin: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>`,
+                github: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" stroke="currentColor" stroke-width="2"/></svg>`,
+                dribbble: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662" stroke="currentColor" stroke-width="2"/></svg>`,
+                twitter: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" stroke="currentColor" stroke-width="2"/></svg>`
+            };
+            return icons[iconName] || icons.github;
+        }
+
+        window.navigateTo = navigateTo;
+    </script>
+</body>
+</html>
